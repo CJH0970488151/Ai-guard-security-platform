@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    container_name: ai-guard-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/aiguard.db:/app/aiguard.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: ai-guard-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
